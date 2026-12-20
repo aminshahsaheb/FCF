@@ -18,6 +18,10 @@ Start from their experience, not from FCF. Do not say in the first five minutes 
 
 **C. Insurers and enterprise buyers (3 to 5).** Which agent use carries the most risk? What recent automated or agentic incident cost money, and who bore it? What evidence of correct execution do you accept: a system log, an independent receipt from the destination? If a request was sent but settlement is unclear, how do you decide? Does independent assessment affect an insurance or purchasing decision today, and is it mandatory? Which budget pays? What would make you reject an assessment even if it found many defects?
 
+## Public-source prospects
+
+An initial list of 20 organizations with official product/service evidence and public contact routes is in [targets-2026-12-21.md](targets-2026-12-21.md). These are discovery prospects only, not qualified leads or confirmed buyers. No outreach has been sent.
+
 ## What to record
 
 Organization type and size; role (buyer, technical lead, auditor, insurer); agent status (pilot, operational, production); last failure (no confidential detail); current evidence (log, trace, receipt, settlement); cost; existing tools; gap; real budget; pilot commitment.
