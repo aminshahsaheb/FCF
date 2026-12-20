@@ -1,0 +1,27 @@
+name: Challenge a claim
+description: Something in this repository may be wrong, overstated or missing a label.
+labels: ["claim-challenge"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is the claim?
+      description: File and section, or a link.
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it wrong or overstated?
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Source, version, counterexample or reproducible trace. "Another model agrees" is not evidence.
+    validations: {required: true}
+  - type: dropdown
+    id: label
+    attributes:
+      label: What should its evidence label be?
+      options: ["[Verified]", "[Reported]", "[Hypothesis]", "[Open]", "Remove the claim"]
+    validations: {required: true}

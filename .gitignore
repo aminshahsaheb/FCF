@@ -1,0 +1,15 @@
+# TLA+ tooling
+spec/tla/tla2tools.jar
+spec/tla/states/
+spec/tla/cases/
+spec/tla/results.json
+*_TTrace_*
+*.bin
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

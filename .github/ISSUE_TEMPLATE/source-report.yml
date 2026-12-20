@@ -1,0 +1,21 @@
+name: Report a source or prior art
+description: Related work, a standard, a tool or a product the project should account for.
+labels: ["source"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link and exact version
+    validations: {required: true}
+  - type: dropdown
+    id: depth
+    attributes:
+      label: How much of it did you inspect?
+      options: ["Read in full", "Read the relevant sections", "Abstract or README only", "Secondary description only"]
+    validations: {required: true}
+  - type: textarea
+    id: relevance
+    attributes:
+      label: What does it change for this project?
+      description: Overlap with an existing claim, a baseline we should run, or a claim it contradicts.
+    validations: {required: true}

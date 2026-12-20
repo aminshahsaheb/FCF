@@ -1,0 +1,9 @@
+- {name: "claim-challenge", color: "d73a4a", description: "A claim in the repository may be wrong or overstated"}
+- {name: "source", color: "0075ca", description: "New or corrected source, prior art or reference"}
+- {name: "experiment", color: "7057ff", description: "Experiment design, run or result"}
+- {name: "spec", color: "1d76db", description: "Specification, invariants or formal model"}
+- {name: "formal", color: "5319e7", description: "TLA+ model and model-checking results"}
+- {name: "evidence-label", color: "fbca04", description: "Evidence status label needs review"}
+- {name: "needs-authorization", color: "b60205", description: "Testing involves a system whose owner has not given written permission"}
+- {name: "disputed", color: "e99695", description: "Recorded disagreement, resolved only by an experiment or by the owner"}
+- {name: "good first issue", color: "7057ff", description: "Well-scoped and suitable for a first contribution"}

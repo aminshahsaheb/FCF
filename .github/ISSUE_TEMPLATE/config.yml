@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or safety concern privately
+    url: https://github.com/aminshahsaheb/FCF/security/advisories/new
+    about: Use this for anything that should not be public before it is fixed. See SECURITY.md.

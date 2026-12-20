@@ -1,0 +1,28 @@
+name: Propose or report an experiment
+description: A test, measurement or interview protocol related to E1, E2 or E3.
+labels: ["experiment"]
+body:
+  - type: dropdown
+    id: workstream
+    attributes:
+      label: Workstream
+      options: ["E1 temporal control testing", "E2 reviewer independence", "E3 discovery interviews", "Formal model"]
+    validations: {required: true}
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and what would falsify it
+    validations: {required: true}
+  - type: textarea
+    id: design
+    attributes:
+      label: Design
+      description: Artifacts and versions, oracle, number of runs or schedules, analysis plan.
+    validations: {required: true}
+  - type: checkboxes
+    id: authorization
+    attributes:
+      label: Authorization
+      options:
+        - label: Every system under test is mine or its owner gave written permission
+          required: true

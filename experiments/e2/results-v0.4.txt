@@ -1,0 +1,26 @@
+marginal miss rates (clustered, m=10): A=0.301 B=0.301 C=0.301 (target 0.30)
+null rejection rate at n=320 (should be about 0.05): paired m=1 0.047 | paired m=10 0.051 | indep m=1 0.048 | indep m=10 0.048
+
+p=0.3  one-sided alpha=0.05  reps=3000  family size m=10  Beta kappa=6.0
+
+large gap  (beta 0.5 vs 0.1): true joint-miss  same-family=0.176  cross-family=0.104
+  defects families | paired m=1 paired m=10 | indep m=1 indep m=10
+       80        8 |       0.46        0.34 |      0.35       0.17
+      160       16 |       0.72        0.57 |      0.59       0.25
+      320       32 |       0.93        0.81 |      0.82       0.40
+      640       64 |       1.00        0.98 |      0.98       0.62
+
+medium gap (beta 0.4 vs 0.15): true joint-miss  same-family=0.156  cross-family=0.113
+  defects families | paired m=1 paired m=10 | indep m=1 indep m=10
+       80        8 |       0.24        0.17 |      0.20       0.11
+      160       16 |       0.38        0.28 |      0.32       0.16
+      320       32 |       0.62        0.46 |      0.50       0.21
+      640       64 |       0.87        0.73 |      0.74       0.32
+
+small gap  (beta 0.3 vs 0.2): true joint-miss  same-family=0.138  cross-family=0.121
+  defects families | paired m=1 paired m=10 | indep m=1 indep m=10
+       80        8 |       0.10        0.09 |      0.09       0.07
+      160       16 |       0.14        0.12 |      0.12       0.08
+      320       32 |       0.20        0.15 |      0.15       0.10
+      640       64 |       0.29        0.23 |      0.24       0.10
+

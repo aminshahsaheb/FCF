@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.tla linguist-language=TLA
+*.svg linguist-generated=false
+docs/baseline/** linguist-documentation
