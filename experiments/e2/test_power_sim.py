@@ -23,3 +23,7 @@ def test_power_grows_with_sample_size_and_shrinks_with_clustering():
     clustered = ps.power_paired(320, 10, 0.5, 0.1, reps=800)
     assert small < large
     assert clustered < large
+
+
+def test_clustered_independent_groups_test_has_nominal_size():
+    assert 0.02 < ps.power_indep(160, 10, 0.3, 0.3, reps=1500) < 0.09

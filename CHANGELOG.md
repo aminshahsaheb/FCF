@@ -2,6 +2,20 @@
 
 All notable changes. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The project is a research baseline; versions mark baselines, not product releases.
 
+## [0.4.1] - 2026-12-21
+
+### Fixed (model, after independent review; see [docs/reviews/round-4.md](docs/reviews/round-4.md))
+- The destination now checks fence tokens only; closing a commitment revokes the executor and bumps the generation.
+- Settlement is the only recovery path and `SETTLED` requires the shared claim to be fully recovered.
+- The residual claim after default carries an amount instead of a Boolean.
+- A ruling can overturn a verification only after an explicit challenge.
+- `Claims` must be non-empty; `TypeOK` covers every variable.
+
+### Added
+- Three bug switches (`CloseKeepsAssignment`, `OverturnWithoutChallenge`, `AcceptAfterExpiry`), a passing two-claim case; 17 cases in total.
+- CI verifies the TLC checksum and runs weekly to detect upstream change; a test for the clustered independent-groups test size.
+- `docs/reviews/` with the disposition of review round 4.
+
 ## [0.4.0] - 2026-12-19
 
 ### Added

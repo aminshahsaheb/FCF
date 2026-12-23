@@ -28,3 +28,8 @@ Short architecture decision records (ADRs) and a log of decisions with their sta
 | 2026-12-19 | Auditors do not run AIUC-1 technical tests, so "sell tests to auditors" is weak | Primary and secondary sources | Hypothesis |
 | 2026-12-19 | Default license Apache-2.0 | Corporate-friendly patent grant | Pending maintainer confirmation |
 | 2026-12-19 | Baseline v0.4 is a research baseline, not approval to build | Independent review | Adopted |
+| 2026-12-21 | Destination checks fence tokens only; closing revokes the executor and bumps the generation | Review: the model let the destination read our lifecycle | Adopted |
+| 2026-12-21 | Settlement is the only recovery path; `SETTLED` means the shared claim is fully recovered | Review: two accounting paths | Adopted |
+| 2026-12-21 | A ruling overturns a verification only after an explicit challenge | Review: G7 was not enforced in the model | Adopted |
+| 2026-12-21 | Prospect lists and contact routes stay out of the public repository | Commercially sensitive; includes pointers to individuals | Adopted |
+| 2026-12-21 | Licence is declared Apache-2.0 in several files while this log says pending | Inconsistency found in review | Open: maintainer to confirm |

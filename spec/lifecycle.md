@@ -24,7 +24,7 @@ Every observed claim carries an evidence identifier, an observation time, an iss
 - **G1** A claim becomes `VERIFIED` on evidence only if its observation is `CURRENT`, from a source outside the claimant's control. The claimant's word is never enough.
 - **G2** `BREACHED` on evidence requires fresh, valid, sufficient evidence of non-performance. `STALE`, `CONFLICTING`, `UNKNOWN` and `NOT_OBSERVED` never prove breach. Otherwise breach rests on a ruling after `ADJUDICATED`.
 - **G3** Observation returns from `UNKNOWN` to `CURRENT` only through fresh valid evidence or reconciliation with the authoritative source; conflicting valid sources give `CONFLICTING`. **Adjudication never changes an observation:** a ruling decides rights; it does not refresh data.
-- **G4** `CLOSED` requires every required claim `VERIFIED` or `BREACHED`, no open dispute, and no open remedy. `DEFAULTED` is not `SETTLED`: an unpaid claim must be reified as a residual obligation with its own identifier, amount, creditor and priority. Nothing owed vanishes at close.
+- **G4** `CLOSED` requires every required claim `VERIFIED` or `BREACHED`, no open dispute, and no open remedy. `DEFAULTED` is not `SETTLED`: an unpaid claim must be reified as a residual obligation with its own identifier, amount, creditor and priority. Nothing owed vanishes at close. Closing also revokes the executor and bumps the assignment generation, so a destination rejects any request still in flight.
 - **G5** `UNASSIGNED` means nobody may execute now; the debt remains. Reassignment by the principal within the mandate is unilateral. Breach comes only through G2 and a deadline, never from losing an agent.
 - **G6** `DUE` only after breach or a ruling.
 - **G7** `VERIFIED` is never erased. A challenge appends `VERIFICATION_CHALLENGED`; a new evaluation is recorded with its own version.
@@ -42,11 +42,14 @@ Changing the debtor is a legal event, not a region. In the working model the old
 |---|---|---|
 | G1 | `NoFalseVerified` | `TrustClaim` |
 | G2 | `NoUnsupportedBreach` | `BreachOnUncertain` |
-| G4 | `NoInvalidClose` | `CloseWithPending`, `CloseWithoutResidual` |
-| G5, G10 | `NoStaleEffect` | `NoFence` |
-| G9 | `NoActiveUnaccepted` | `NoVersionBinding` |
-| Receipt is not settlement | `NoInvalidSettlement` | `ReceiptIsSettlement` |
+| G4 close needs every claim resolved and no lost claim | `NoInvalidClose` | `CloseWithPending`, `CloseWithoutResidual` |
+| G4, G5 closing revokes the executor; nothing lands after close | `NoAssignmentAfterClose`, `NoEffectAfterClose` | `CloseKeepsAssignment` |
+| G5, G10 stale generation rejected | `NoStaleEffect` | `NoFence` |
+| G7 a ruling overturns a verification only after a challenge | `VerifiedHistoryKept` | `OverturnWithoutChallenge` |
+| G9 acceptance bound to the version | `NoActiveUnaccepted` | `NoVersionBinding` |
+| G9 no acceptance after the time limit | `NoLateAcceptance` | `AcceptAfterExpiry` |
+| Receipt is not settlement; settlement is the only recovery path | `NoInvalidSettlement` | `ReceiptIsSettlement` |
 | Joint recovery | `NoDoubleRecovery` | `NoGroupCap` |
 | Safe release of `UNKNOWN` | `DestinationSafe` | `ReleaseWithoutFence` |
 
-Not modelled yet: novation, several claims in one shared commitment, liveness, the acceptance time limit as a negative test, and multi-claim derived performance. See [tla/README.md](tla/README.md).
+Not modelled yet: novation; several recovery groups and resource-scoped fences; liveness and fairness; a versioned verification history (G7 is modelled with two flags); a residual claim as a separate obligation (an amount is modelled); evidence authenticity. Multi-claim commitments are covered by one passing case with two claims. See [tla/README.md](tla/README.md).
