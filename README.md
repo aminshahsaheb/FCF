@@ -32,7 +32,7 @@ A claim is only as strong as what exists **outside the control of whoever made i
 | Path | Contents | Status |
 |---|---|---|
 | [`spec/`](spec/README.md) | Lifecycle, invariants, evidence and independence model, threat model, glossary | Proposed; contested items marked |
-| [`spec/tla/`](spec/tla/README.md) | Bounded TLA+ core with 9 injectable bugs, checked in CI | Verified within small bounds |
+| [`spec/tla/`](spec/tla/README.md) | Bounded TLA+ core with 12 injectable bugs, checked in CI | Verified within small bounds |
 | [`experiments/e1`](experiments/e1/README.md) | Temporal control testing against real agent frameworks | Designed, not yet run |
 | [`experiments/e2`](experiments/e2/README.md) | Reviewer-independence study and power simulation | Simulation reproducible; study not run |
 | [`experiments/e3`](experiments/e3/README.md) | Discovery interviews: who has this problem and who pays | Not started |
@@ -74,7 +74,7 @@ Every factual statement in this repository carries a label. See [ADR-0001](docs/
 
 | Component | Label | What that means |
 |---|---|---|
-| Bounded TLA+ core | `[Verified]` | 13 TLC runs: 4 pass; 9 injected bugs are each caught by the intended invariant. Tiny constants; a pass is not a proof |
+| Bounded TLA+ core | `[Verified]` | 17 TLC runs: 5 pass; 12 injected bugs are each caught by the intended invariant. Tiny constants; a pass is not a proof |
 | E2 power simulation | `[Verified]` | Reproducible and tested in CI, but a synthetic model, not a measurement of real LLMs |
 | Lifecycle and invariants | `[Decision]` / `[Open]` | Proposed baseline; `INV-03` (responsibility model) is still disputed |
 | E1 and E3 | `[Open]` | Designed; no results yet |

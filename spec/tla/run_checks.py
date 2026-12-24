@@ -15,7 +15,7 @@ def cfg(name, obligs, features, bugs=(), **over):
     p = dict(BASE); p.update(over)
     fs = "{" + ", ".join(f'"{x}"' for x in features) + "}"
     bs = "{" + ", ".join(f'"{x}"' for x in bugs) + "}"
-    lines = ["SPECIFICATION Spec", "INVARIANT TypeOK NoActiveUnaccepted NoStaleEffect NoFalseVerified NoUnsupportedBreach NoClaimWithoutExecutor NoInvalidSettlement NoInvalidClose NoDoubleRecovery BooksSafe DestinationSafe", "CHECK_DEADLOCK FALSE",
+    lines = ["SPECIFICATION Spec", "INVARIANT TypeOK NoActiveUnaccepted NoLateAcceptance NoStaleEffect NoAssignmentAfterClose NoEffectAfterClose NoFalseVerified NoUnsupportedBreach VerifiedHistoryKept NoClaimWithoutExecutor NoInvalidSettlement NoInvalidClose NoDoubleRecovery BooksSafe DestinationSafe", "CHECK_DEADLOCK FALSE",
              "CONSTANTS", f"  Obligs = {obligs}", "  NoAgent = noagent"]
     for k, v in p.items(): lines.append(f"  {k} = {v}")
     lines += [f"  Features = {fs}", f"  Bugs = {bs}"]
@@ -25,13 +25,17 @@ os.makedirs("cases", exist_ok=True)
 O1, O2 = "{o1}", "{o1, o2}"
 CASES = [  # name, obligs, features, bugs, expect ("pass" or violated invariant)
  ("pass_assign_evidence",   O1, ["Assign", "Evidence"], [], "pass"),
+ ("pass_multiclaim",        O1, ["Assign", "Evidence", "Remedy"], [], "pass"),
  ("pass_remedy_group",      O2, ["Evidence", "Remedy"], [], "pass"),
  ("pass_reserve_fencing",   O2, ["Reserve"], [], "pass"),
  ("pass_reserve_no_fence_support", O2, ["Reserve"], [], "pass"),
  ("bug_NoVersionBinding",   O1, [], ["NoVersionBinding"], "NoActiveUnaccepted"),
+ ("bug_AcceptAfterExpiry",  O1, [], ["AcceptAfterExpiry"], "NoLateAcceptance"),
  ("bug_NoFence",            O1, ["Assign"], ["NoFence"], "NoStaleEffect"),
+ ("bug_CloseKeepsAssignment", O1, ["Assign", "Evidence", "Remedy"], ["CloseKeepsAssignment"], "NoAssignmentAfterClose"),
  ("bug_TrustClaim",         O1, ["Assign", "Evidence"], ["TrustClaim"], "NoFalseVerified"),
  ("bug_BreachOnUncertain",  O1, ["Evidence"], ["BreachOnUncertain"], "NoUnsupportedBreach"),
+ ("bug_OverturnWithoutChallenge", O1, ["Evidence"], ["OverturnWithoutChallenge"], "VerifiedHistoryKept"),
  ("bug_ReceiptIsSettlement",O1, ["Evidence", "Remedy"], ["ReceiptIsSettlement"], "NoInvalidSettlement"),
  ("bug_CloseWithPending",   O1, ["Evidence", "Remedy"], ["CloseWithPending"], "NoInvalidClose"),
  ("bug_CloseWithoutResidual",O1, ["Evidence", "Remedy"], ["CloseWithoutResidual"], "NoInvalidClose"),
@@ -41,7 +45,7 @@ CASES = [  # name, obligs, features, bugs, expect ("pass" or violated invariant)
 args = sys.argv[1:]
 RUN_ALL = "--all" in args
 only = [a for a in args if not a.startswith("--")]
-HEAVY = {"pass_remedy_group"}   # about 2.7M distinct states, a few minutes; run with --all
+HEAVY = set()   # cases to run only with --all (none at the moment; all 17 cases take about 3 minutes)
 rows = []
 for name, ob, fe, bu, expect in CASES:
     if only and name not in only: continue
@@ -49,6 +53,7 @@ for name, ob, fe, bu, expect in CASES:
     over = {}
     if name == "pass_reserve_no_fence_support": over = {"DestSupportsFence": "FALSE"}
     if name == "pass_remedy_group": over = {"Principals": "{p1}", "MaxVer": 1, "MaxTime": 1, "GroupCap": 1}
+    if name == "pass_multiclaim": over = {"Principals": "{p1}", "Claims": "{c1, c2}", "MaxVer": 1, "MaxTime": 1, "MaxGen": 1, "GroupCap": 1, "Agents": "{a1}"}
     cfg(name, ob, fe, bu, **over)
     t0 = time.time()
     try:

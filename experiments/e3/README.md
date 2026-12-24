@@ -29,3 +29,15 @@ Organization type and size; role (buyer, technical lead, auditor, insurer); agen
 | Certifiers and auditors already cover these tests fully | Change direction |
 | They cover them but lack automation | Explore cooperation and a test pack |
 | No clear technical coverage and a buyer will pay | Continue an independent pilot |
+
+## Roles to keep apart
+
+An organization may hold several of these; interview each role separately and record which one the person speaks for: agent operator; technical evaluator (runs the tests); standard owner; auditor (reviews evidence and controls); buyer and budget owner; underwriter (accepts the risk).
+
+## Evidence of commercial interest, weakest to strongest
+
+Polite interest; a technical session; a written pilot request; a paid pilot; a repeat purchase. Record the strongest step reached, not the friendliest conversation.
+
+## Prospect lists stay private
+
+Names, contact routes and outreach status belong in a private tracker, not in this public repository.

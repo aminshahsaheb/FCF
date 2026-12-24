@@ -46,3 +46,9 @@ For timing-dependent classes use at least 1,000 independent schedules with recor
 ## Kill criterion
 
 If no real and significant defect is found on three target systems, the commercial hypothesis behind E1 is stopped or changed. Laboratory-only failures are not enough to build a product.
+
+## Review notes (2026-12-21)
+
+- `[Reported by a reviewer who read the code at the pinned commit]` SOUNDGATE de-duplicates by run and effect key. That is neither a resource-scoped fence token nor de-duplication across different runs reacting to one trigger, which is why T-05 and T-06 stay open questions rather than solved baselines. Read the code before relying on this.
+- The destination oracle must run in a process separate from the agent and from the gate under test.
+- The formal model closes a commitment by revoking the executor and bumping the generation; T-06 checks the same behaviour against a real destination.
