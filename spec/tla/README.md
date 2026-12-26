@@ -8,8 +8,8 @@
 
 ```bash
 cd spec/tla
-curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar   # Java 21+
-sha256sum -c TLA2TOOLS.sha256     # the release tag is rolling: a mismatch means upstream changed, update the hash deliberately
+curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar   # Java 21+
+sha256sum -c TLA2TOOLS.sha256     # pinned to the stable release v1.7.4 (TLC 2.19)
 python3 run_checks.py             # all 17 cases, about three minutes
 ```
 

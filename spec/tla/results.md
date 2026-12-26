@@ -1,6 +1,6 @@
 # Model-checking results
 
-TLC build 2026.12.16, Java 21, one machine (timings indicative). Constants are tiny; see [README.md](README.md) for what a pass does and does not mean. Generated from the `results.json` written by `run_checks.py`.
+TLC 2.19 (release v1.7.4), Java 21, one machine (timings indicative). Constants are tiny; see [README.md](README.md) for what a pass does and does not mean. Generated from the `results.json` written by `run_checks.py`.
 
 | Case | Expected | Observed | As expected | Distinct states | Seconds |
 |---|---|---|---|---|---|

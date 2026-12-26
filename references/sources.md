@@ -21,7 +21,7 @@ Each source: what it is, version or date, and how deeply it was read on 2026-12-
 | Agent Security Harness | 4.35.0 (2026-12-18), 680 tests | Package and release only; counts change quickly |
 | SOUNDGATE (companion to Stop Means Stop) | repository `sajjadanwar0/soundgate-paper`; PyPI `soundgate` 0.1.4 (2026-10-28) | README and structure only; not executed |
 | LangGraph / OpenAI Agents SDK / CrewAI / Microsoft Agent Framework core | 1.3.4 / 0.27.0 / 1.15.52 / 1.28.0 (PyPI, 2026-12-09 to 2026-12-16) | Version metadata only |
-| TLC (TLA+ tools) | build 2026.12.16, release tag `v1.8.0` (rolling) | Used in this repository |
+| TLC (TLA+ tools) | 2.19, release `v1.7.4` (sha256 pinned in `spec/tla/TLA2TOOLS.sha256`) | Used in this repository |
 
 ## Abstract, README, snippet or secondary only
 

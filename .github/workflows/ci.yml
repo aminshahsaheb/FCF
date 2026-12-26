@@ -41,7 +41,7 @@ jobs:
       - name: Fetch TLC
         working-directory: spec/tla
         run: |
-          curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+          curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
           sha256sum -c TLA2TOOLS.sha256
       - name: Check every invariant and every injected bug
         working-directory: spec/tla
