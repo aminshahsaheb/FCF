@@ -2,6 +2,11 @@
 
 All notable changes. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The project is a research baseline; versions mark baselines, not product releases.
 
+## [0.4.2] - 2026-12-25
+
+### Fixed
+- CI and docs pin the stable TLC release v1.7.4 (2.19) after the rolling build changed upstream. All 17 cases give the same outcomes and state counts.
+
 ## [0.4.1] - 2026-12-21
 
 ### Fixed (model, after independent review; see [docs/reviews/round-4.md](docs/reviews/round-4.md))

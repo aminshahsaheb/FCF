@@ -104,7 +104,7 @@ python -m pytest experiments/e2 -q
 
 # TLA+ model checking, including every injected-bug case (Java 21+)
 cd spec/tla
-curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
 python3 run_checks.py          # fast cases; add --all for the heavy exhaustive case
 ```
 
