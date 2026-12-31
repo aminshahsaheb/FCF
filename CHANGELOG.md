@@ -5,6 +5,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 ## [0.4.2] - 2026-12-25
 
 ### Fixed
+- README.fa.md counts and CITATION.cff version corrected; CI no longer cancels runs on main.
 - CI and docs pin the stable TLC release v1.7.4 (2.19) after the rolling build changed upstream. All 17 cases give the same outcomes and state counts.
 
 ## [0.4.1] - 2026-12-21
